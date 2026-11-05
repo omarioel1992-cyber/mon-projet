@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\BonjourController;
+use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 // MVC: Model(BD) View Controller
@@ -11,7 +13,7 @@ Route::get('/', function () {
 })->name("welcome");
 
 // localhost:8000/bonjour
-Route::get('/bonjour', [BonjourController::class, "bonjourVide"])
+Route::get('/hello', [BonjourController::class, "bonjourVide"])
     ->name("bjr");
 
 // use App\Http\Controllers\BonjourController;
@@ -33,6 +35,11 @@ Route::get(
 Route::get('/about-us', function () {
     return view('about');
 })->name("abt");
+
+
+Route::get("/users", [UserController::class, "afficherList"]);
+
+Route::get('/products',[ProductsController::class,"afficherList"]);
 
 // github desktop (software )
 // creer repo : projet laravel
