@@ -4,7 +4,7 @@
 @section('contenu')
 
     @isset($nom)
-        <h1>bonjour {{ $gender?? }} {{ $nom }} </h1>
+        <h1>bonjour  {{ $nom }} </h1>
     @else
         <h1>Bonjour</h1>
 
